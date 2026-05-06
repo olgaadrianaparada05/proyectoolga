@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestión Académica UNAD</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<section id="authScreen" class="auth-screen">
+  <div class="auth-card">
+    <h1>Gestión Académica UNAD</h1>
+    <p>Organiza tus actividades académicas de forma sencilla.</p>
+
+    <div class="tabs">
+      <button id="loginTab" class="active">Iniciar sesión</button>
+      <button id="registerTab">Registrarse</button>
+    </div>
+
+    <form id="loginForm">
+      <input type="email" id="loginEmail" placeholder="Correo electrónico" required />
+      <input type="password" id="loginPassword" placeholder="Contraseña" required />
+      <button type="submit">Ingresar</button>
+    </form>
+
+    <form id="registerForm" class="hidden">
+      <input type="text" id="registerName" placeholder="Nombre completo" required />
+      <input type="email" id="registerEmail" placeholder="Correo electrónico" required />
+      <input type="password" id="registerPassword" placeholder="Contraseña" required />
+      <button type="submit">Crear cuenta</button>
+    </form>
+
+    <p id="authMessage"></p>
+  </div>
+</section>
+
+<section id="appScreen" class="hidden">
+  <header>
+    <div>
+      <h1>Panel Académico</h1>
+      <p id="welcomeText">Bienvenido/a</p>
+    </div>
+    <button id="logoutBtn">Cerrar sesión</button>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Registrar actividad</h2>
+
+      <form id="taskForm">
+        <input type="hidden" id="taskId" />
+
+        <label>Nombre de la actividad</label>
+        <input type="text" id="title" placeholder="Ej: Entrega Fase 4" required />
+
+        <label>Curso o asignatura</label>
+        <input type="text" id="course" placeholder="Ej: Proyecto de grado" required />
+
+        <label>Fecha límite</label>
+        <input type="date" id="date" required />
+
+        <label>Prioridad</label>
+        <select id="priority" required>
+          <option value="Alta">Alta</option>
+          <option value="Media">Media</option>
+          <option value="Baja">Baja</option>
+        </select>
+
+        <label>Descripción</label>
+        <textarea id="description" placeholder="Detalles de la actividad..."></textarea>
+
+        <button class="btn-primary" type="submit" id="saveBtn">Guardar actividad</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Mis actividades</h2>
+
+      <div class="summary">
+        <div class="summary-box">
+          <span id="totalTasks">0</span>
+          Total
+        </div>
+        <div class="summary-box">
+          <span id="pendingTasks">0</span>
+          Pendientes
+        </div>
+        <div class="summary-box">
+          <span id="doneTasks">0</span>
+          Completadas
+        </div>
+      </div>
+
+      <div class="calendar-top">
+        <button id="calendarBtn" class="calendar-btn">
+          📅 Ver calendario académico 2026
+        </button>
+      </div>
+
+      <div id="calendarModal" class="calendar-modal hidden">
+        <div class="calendar-content">
+          <div class="calendar-header">
+            <h3>Calendario Académico 2026</h3>
+            <button id="closeCalendar">✕</button>
+          </div>
+
+          <div id="calendarYear" class="calendar-year"></div>
+        </div>
+      </div>
+
+      <div class="filters">
+        <input type="text" id="searchInput" placeholder="Buscar actividad..." />
+        <select id="filterPriority">
+          <option value="Todas">Todas</option>
+          <option value="Alta">Alta</option>
+          <option value="Media">Media</option>
+          <option value="Baja">Baja</option>
+        </select>
+
+        <select id="filterStatus">
+          <option value="Todas">Todos</option>
+          <option value="Pendiente">Pendientes</option>
+          <option value="Completada">Completadas</option>
+        </select>
+      </div>
+
+      <div id="taskList" class="task-list"></div>
+    </section>
+  </main>
+</section>
+
+<script src="js/app.js"></script>
+</body>
+</html>
